@@ -1,0 +1,53 @@
+// Miniature engravings: a 64-unit plate shared by canvas stamps and cards.
+const row = (x: number, y: number, n: number, gap: number, h: number, w = 2) =>
+  Array.from(
+    { length: n },
+    (_, i) => `M${x + i * gap} ${y}v${-h}h${w}v${h}z`,
+  ).join("");
+const spire = (x: number, y: number) =>
+  `M${x - 5} 54V${y + 14}l2-2v-5l3-7 3 7v5l2 2V54z M${x - 5} ${y + 15}h10m-9-4h8m-4-11v-4 M${x - 2} ${y + 22}v-4h4v4z M${x} ${y + 26}v7`;
+const facade = `M8 54V37H56V54ZM6 37L32 24 58 37ZM16 34L32 27 48 34Z M7 40H57M6 51H58${row(11, 51, 7, 6.7, 11)}`;
+const lantern = "M29 16V10l3-4 3 4v6M28 11h8m-4-6V1m-2 2h4M32 12v4";
+const palace = `M4 54V37L10 27H54L60 37V54Z M3 37H61 M8 34H56 M11 27H53${row(8, 44, 10, 5, 4)}${row(8, 52, 10, 5, 4)} M23 54V34L32 28 41 34V54ZM22 36H42${row(26, 52, 3, 5, 12)}`;
+const dome = `M18 36Q24 32 21 27Q20 19 29 16H35Q44 19 43 27Q40 32 46 36ZM21 27H43M21 29H43M26 27Q25 21 30 17M38 27Q39 21 34 17M32 17V27M27 31L26 35M32 31V35M37 31L38 35M27 16H37${lantern}`;
+const plates: Record<string, string> = {
+  dome: `M12 54V36H52V54Z${dome}${spire(15, 24)}${spire(49, 24)}M21 54V37L32 32 43 37V54ZM20 38H44M24 36H40 M29 54V47A3 3 0 0 1 35 47V54${row(23, 45, 2, 16, 5)}M24 48V52M40 48V52M30 40H34`,
+  opera: `M4 54V34L14 29H50L60 34V54Z M4 37H60M4 45H60${row(7, 43, 10, 5.2, 4)}${row(7, 53, 10, 5.2, 6)}M17 54V30A15 14 0 0 1 47 30V54Z M20 31A12 12 0 0 1 44 31Z M23 29A9 9 0 0 1 41 29ZM16 34H48M17 44H47${row(20, 42, 5, 5.5, 6)}${row(20, 53, 5, 5.5, 7)}M24 17H40L37 14 40 11 36 12 33 9 30 13 25 11 27 14Z`,
+  gate: `${palace} M20 54V31H44V54ZM17 31L24 27Q16 20 29 17L27 11 32 14 37 11 35 17Q48 20 40 27L47 31Z M23 27H41M26 26Q22 21 30 18M38 26Q42 21 34 18M32 18V26M18 33H46M27 54V44Q32 34 37 44V54M23 37V51M41 37V51M30 36H34`,
+  castle: `${palace}${spire(17, 10)}${spire(45, 18)}M10 36H24M38 40H52M14 28H20M12 34L17 29 22 34M15 46V51M18 46V51`,
+  palace: `${palace} M23 29Q28 26 27 20L32 14 37 20Q36 26 41 29ZM26 21H38M32 14V9M32 9L38 11 32 12`,
+  museum: facade,
+  church: `${palace}${spire(32, 6)}M25 27H39M25 32H39M28 42L32 38 36 42V54H28ZM29 29H35`,
+  yen: `${dome} ${palace}${spire(10, 15)}`,
+  horse: `M18 54V49H21V43H43V49H46V54ZM16 49H48M20 45H44M21 43L25 34Q22 30 23 27Q19 26 18 32L13 36Q15 31 15 27Q17 22 25 23L38 22Q39 13 47 14L51 12 50 16 55 21 53 24 47 21 44 30 49 32 52 40 49 40 45 35 41 34 39 43H36L37 32 29 33 24 43ZM32 31L32 25 27 23 28 15 31 13Q27 8 33 8L37 8 35 10 34 14 39 18 45 17 44 20 37 21 34 19 36 24 34 31Z M30 15L25 24H22M46 17L48 18`,
+  terrace: `M4 54V42H60V54ZM4 46H60${row(7, 54, 8, 6.6, 5, 3)} M9 42V32L19 27H45L55 32V42Z${row(12, 41, 8, 5.4, 7)}M22 42V29H42V42ZM21 29Q22 20 31 17V13H33V17Q42 20 43 29ZM26 28L31 18 38 28M22 31H42${row(25, 42, 3, 6, 9)}`,
+  tree: "M30 54V40Q15 47 16 36Q4 31 15 23Q14 16 23 17Q29 4 38 16Q49 12 48 24Q61 33 48 37Q45 46 34 40V54ZM32 43V20M32 35L23 26M32 32L40 23M21 32L27 31M39 26L45 25",
+  bridge:
+    "M4 50V32H60V50H57Q49 29 41 50H39Q32 29 25 50H23Q15 29 7 50ZM4 36H60M5 28H59" +
+    row(7, 32, 10, 5, 4),
+  boat: "M6 39H58L51 49H15ZM13 39V31H48V39ZM22 31V22H27V31M35 31V15H40V31M32 48A6 6 0 1 1 33 48Z",
+  view: "M5 33Q32 3 59 33Q32 62 5 33ZM21 33A11 11 0 1 0 43 33A11 11 0 1 0 21 33M28 33A4 4 0 1 0 36 33A4 4 0 1 0 28 33",
+  food: "M12 30H46Q46 50 29 50Q12 50 12 30ZM46 32Q62 31 48 42H43M20 24Q16 21 20 15M28 24Q24 20 29 12M36 24Q32 19 37 15",
+  stadium: "M6 45Q32 20 58 45V52H6ZM10 45Q32 28 54 45M16 43V51M24 39V51M32 37V51M40 39V51M48 43V51M4 52H60M14 24H50M14 29H50M18 24V18H46V24",
+  modern: "M8 54V30L32 20L56 30V54ZM8 35H56M8 44H56M18 54V35M28 54V35M38 54V35M48 54V35M12 53L52 26M24 26V44M40 26V44",
+  train: "M17 54V35Q17 22 32 22Q47 22 47 35V54ZM22 35H42V45H22ZM27 29H37M32 22V14M25 14H39M18 54L12 59M46 54L52 59M22 54A5 5 0 0 0 32 54M32 54A5 5 0 0 0 42 54M10 50H54",
+  event: "M32 5L44 25 58 32 44 39 32 59 20 39 6 32 20 25ZM32 19L40 32 32 45 24 32Z",
+  tram: "M16 54V26Q16 18 24 18H40Q48 18 48 26V54ZM16 34H48M26 18L22 10M38 18L42 10M22 10H42M24 46H28M36 46H40M22 54L16 58M42 54L48 58",
+};
+const cache = new Map<string, HTMLImageElement>();
+export function art(key: string, night = false) {
+  const id = key + night;
+  if (!cache.has(id)) {
+    const ink = night ? "#ffd799" : "#292720",
+      paper = night ? "#202936" : "#fff7e2";
+    const path = plates[key] + " M7 54H57 M15 56H49";
+    const image = new Image();
+    image.src =
+      "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 60" width="256" height="240" stroke-linejoin="round" fill="${paper}" stroke-linecap="round"><path d="${path}" stroke="${paper}" stroke-width="6"/><path d="${path}" stroke="${ink}" stroke-width="1.65"/></svg>`,
+      );
+    cache.set(id, image);
+  }
+  return cache.get(id)!;
+}
